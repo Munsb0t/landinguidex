@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guide/x — Every fire-safety answer, straight from the standards</title>
+  <meta name="description" content="Guide/x is the compliance workbench for UK fire engineers. Find any clause across the British Standards in seconds — the exact paragraph, quoted and verified. Nothing made up." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="landing.css" />
+</head>
+<body>
+
+  <!-- ============== EXPLORE-HERO BLOOM (warm mesh) ============== -->
+  <div class="lp-bloom" aria-hidden="true">
+    <span class="lp-glow lp-glow--1"></span>
+    <span class="lp-glow lp-glow--2"></span>
+    <span class="lp-glow lp-glow--3"></span>
+    <span class="lp-glow lp-glow--4"></span>
+    <span class="lp-glow lp-glow--5"></span>
+    <div class="lp-grain"></div>
+  </div>
+  <svg class="lp-waves" id="lpWaves" aria-hidden="true"></svg>
+
+  <!-- ============== NAV ============== -->
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#top" aria-label="Guide/x home">
+      <img class="nav__logo" src="images/updated logo.svg" alt="Guide/x" draggable="false" />
+    </a>
+    <nav class="nav__actions" aria-label="Primary">
+      <a class="btn btn--ghost" href="#signup">Sign in</a>
+      <a class="btn btn--primary" href="#signup">Get started</a>
+    </nav>
+  </header>
+
+  <!-- ============== SECTION NAV (vertical dotted, from explore) ============== -->
+  <nav class="lp-snav" aria-label="Sections">
+    <span class="lp-snav__track"></span>
+    <span class="lp-snav__fill" id="snavFill"></span>
+    <a class="lp-snav__i is-active" href="#hero"><span class="lp-snav__dot"></span><span class="lp-snav__l">Overview</span></a>
+    <a class="lp-snav__i" href="#work"><span class="lp-snav__dot"></span><span class="lp-snav__l">See it in action</span></a>
+    <a class="lp-snav__i" href="#how"><span class="lp-snav__dot"></span><span class="lp-snav__l">How it works</span></a>
+    <a class="lp-snav__i" href="#trust"><span class="lp-snav__dot"></span><span class="lp-snav__l">Why engineers trust it</span></a>
+    <a class="lp-snav__i" href="#reviews"><span class="lp-snav__dot"></span><span class="lp-snav__l">From the field</span></a>
+    <a class="lp-snav__i" href="#signup"><span class="lp-snav__dot"></span><span class="lp-snav__l">Get started</span></a>
+  </nav>
+
+  <main id="top">
+
+    <!-- ============== HERO ============== -->
+    <section class="hero wrap" id="hero">
+      <div class="hero__copy">
+        <!-- cheeky intro: a question types itself, then the answer (the copy) appears -->
+        <div class="hero__ask" id="heroAsk" aria-hidden="true">
+          <div class="askbox">
+            <span class="askbox__text" id="askText"></span><span class="askbox__caret"></span>
+            <span class="askbox__send"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span>
+          </div>
+        </div>
+
+        <div class="hero__answer" id="heroAnswer">
+          <div class="hero__prompt" aria-hidden="true">&gt;<span class="hero__blink">_</span><span class="hero__thinking" id="heroThinking"><i></i><i></i><i></i></span></div>
+          <h1 class="hero__title">
+            <span class="w">Every</span> <span class="w">answer,</span> <span class="w">straight</span> <span class="w">from</span> <span class="w">the</span> <span class="grad w">standards.</span>
+          </h1>
+          <p class="hero__lede">
+            The compliance workbench for UK fire engineers — read the standards,
+            analyse the plan, and annotate the design, all in one place.
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--primary btn--lg" href="#signup">Start free →</a>
+            <a class="btn btn--ghost btn--lg" href="#work">See it in action</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============== INTERACTIVE 3D ISO MODEL ============== -->
+      <div class="hero__model reveal" data-d="3" id="isoModel">
+        <div class="iso">
+          <div class="iso__orbit">
+            <div class="iso__stage" id="isoStage">
+
+              <!-- projected ground grid -->
+              <div class="ground"></div>
+              <!-- ground shadow -->
+              <span class="iso__shadow"></span>
+              <!-- beams connecting the floors -->
+              <span class="beam beam--1"></span>
+              <span class="beam beam--2"></span>
+              <span class="beam beam--3"></span>
+              <span class="beam beam--4"></span>
+              <!-- projection lines dropping to the ground grid -->
+              <span class="drop drop--1"></span>
+              <span class="drop drop--2"></span>
+              <span class="drop drop--3"></span>
+              <span class="drop drop--4"></span>
+              <!-- pulse of data rising through the stack -->
+              <span class="iso__pulse"></span>
+
+              <!-- FLOOR 3 · top — Annotated design assessment -->
+              <div class="layer layer--chat" data-feat="2">
+                <div class="layer__face">
+                  <div class="apz">
+                    <div class="apz__bar">
+                      <span class="apz__type"></span><i class="apz__caret"></i>
+                    </div>
+                    <svg class="apz__sketch" viewBox="0 0 240 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                      <!-- light draft floor plan -->
+                      <g class="apz__lines">
+                        <path pathLength="100" d="M12 14 H196 V136 H12 Z"/>
+                        <path pathLength="100" d="M104 14 V56 M104 74 V136"/>
+                        <path pathLength="100" d="M12 80 H104"/>
+                        <path pathLength="100" d="M104 68 H196"/>
+                      </g>
+                      <!-- assessed optimal escape route + exit -->
+                      <path class="apz__route" pathLength="100" d="M104 24 V130 M150 48 H104"/>
+                      <path class="apz__exit" d="M97 136 H111 L104 148 Z"/>
+                      <!-- fire points -->
+                      <g class="apz__pts">
+                        <circle cx="56" cy="44" r="4"/>
+                        <circle cx="150" cy="102" r="4"/>
+                        <circle cx="58" cy="108" r="4"/>
+                      </g>
+                      <!-- annotation callout -->
+                      <g class="apz__note">
+                        <path class="apz__lead" d="M150 102 H214 V64"/>
+                        <circle class="apz__leaddot" cx="150" cy="102" r="2.2"/>
+                        <text x="234" y="56">ALARM</text>
+                        <text x="234" y="66">NEAR EXIT</text>
+                      </g>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <!-- FLOOR 2 · middle — Knows every standard (chat / compliance) -->
+              <div class="layer layer--std" data-feat="1">
+                <div class="layer__face">
+                  <svg class="std" viewBox="0 0 200 200" aria-hidden="true">
+                    <defs>
+                      <pattern id="stdField" width="19" height="19" patternUnits="userSpaceOnUse">
+                        <circle cx="1.6" cy="1.6" r="1.2"/>
+                      </pattern>
+                    </defs>
+                    <!-- faint neural field -->
+                    <rect class="std__field" x="3" y="3" width="194" height="194" fill="url(#stdField)"/>
+
+                    <!-- (applying) standards interlink into a full mesh -->
+                    <g class="std__mesh">
+                      <line class="std__edge" style="--j:0"  pathLength="100" x1="100" y1="38"  x2="156" y2="69"/>
+                      <line class="std__edge" style="--j:1"  pathLength="100" x1="156" y1="69"  x2="156" y2="131"/>
+                      <line class="std__edge" style="--j:2"  pathLength="100" x1="156" y1="131" x2="100" y2="162"/>
+                      <line class="std__edge" style="--j:3"  pathLength="100" x1="100" y1="162" x2="44"  y2="131"/>
+                      <line class="std__edge" style="--j:4"  pathLength="100" x1="44"  y1="131" x2="44"  y2="69"/>
+                      <line class="std__edge" style="--j:5"  pathLength="100" x1="44"  y1="69"  x2="100" y2="38"/>
+                      <line class="std__edge" style="--j:6"  pathLength="100" x1="100" y1="38"  x2="156" y2="131"/>
+                      <line class="std__edge" style="--j:7"  pathLength="100" x1="156" y1="69"  x2="100" y2="162"/>
+                      <line class="std__edge" style="--j:8"  pathLength="100" x1="156" y1="131" x2="44"  y2="131"/>
+                      <line class="std__edge" style="--j:9"  pathLength="100" x1="100" y1="162" x2="44"  y2="69"/>
+                      <line class="std__edge" style="--j:10" pathLength="100" x1="44"  y1="131" x2="100" y2="38"/>
+                      <line class="std__edge" style="--j:11" pathLength="100" x1="44"  y1="69"  x2="156" y2="69"/>
+                    </g>
+
+                    <!-- (understanding) the core wires out to every standard -->
+                    <g class="std__spokes">
+                      <line class="std__spoke" style="--i:0" pathLength="100" x1="100" y1="100" x2="100" y2="38"/>
+                      <line class="std__spoke" style="--i:1" pathLength="100" x1="100" y1="100" x2="156" y2="69"/>
+                      <line class="std__spoke" style="--i:2" pathLength="100" x1="100" y1="100" x2="156" y2="131"/>
+                      <line class="std__spoke" style="--i:3" pathLength="100" x1="100" y1="100" x2="100" y2="162"/>
+                      <line class="std__spoke" style="--i:4" pathLength="100" x1="100" y1="100" x2="44"  y2="131"/>
+                      <line class="std__spoke" style="--i:5" pathLength="100" x1="100" y1="100" x2="44"  y2="69"/>
+                    </g>
+
+                    <!-- (memorizing) the standards themselves -->
+                    <g class="std__nodes">
+                      <g class="std__node" style="--i:0"><circle class="std__dot" cx="100" cy="38"  r="4.6"/><text class="std__lbl" x="100" y="25">ADB</text></g>
+                      <g class="std__node" style="--i:1"><circle class="std__dot" cx="156" cy="69"  r="4.6"/><text class="std__lbl" x="160" y="59">BS 9991</text></g>
+                      <g class="std__node" style="--i:2"><circle class="std__dot" cx="156" cy="131" r="4.6"/><text class="std__lbl" x="160" y="144">BS 9999</text></g>
+                      <g class="std__node" style="--i:3"><circle class="std__dot" cx="100" cy="162" r="4.6"/><text class="std__lbl" x="100" y="177">PAS 9980</text></g>
+                      <g class="std__node" style="--i:4"><circle class="std__dot" cx="44"  cy="131" r="4.6"/><text class="std__lbl" x="40" y="144">BS 7974</text></g>
+                      <g class="std__node" style="--i:5"><circle class="std__dot" cx="44"  cy="69"  r="4.6"/><text class="std__lbl" x="40" y="59">BS 5839</text></g>
+                    </g>
+
+                    <!-- the AI core -->
+                    <g class="std__core">
+                      <circle class="std__ring" cx="100" cy="100" r="13"/>
+                      <circle class="std__hub"  cx="100" cy="100" r="13"/>
+                      <circle class="std__nucleus" cx="100" cy="100" r="4.4"/>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- FLOOR 1 · bottom — Understands the floor plan -->
+              <div class="layer layer--plan" data-feat="0">
+                <div class="layer__face">
+                  <div class="plan__grid"></div>
+                  <span class="scan scan--soft"></span>
+                  <span class="plan__scanline" aria-hidden="true"></span>
+                  <svg class="plan" viewBox="0 0 200 200" aria-hidden="true">
+                    <!-- room fills + central circulation corridor -->
+                    <rect class="plan__floor" x="14" y="14" width="172" height="172"/>
+                    <rect class="plan__corridor" x="88" y="14" width="24" height="172"/>
+
+                    <!-- furniture silhouettes (under the walls) -->
+                    <g class="plan__furn">
+                      <!-- living room: sofa + coffee table -->
+                      <rect x="24" y="22" width="42" height="7" rx="2.5"/>
+                      <rect x="24" y="29" width="42" height="10" rx="2.5"/>
+                      <line x1="38" y1="29" x2="38" y2="39"/><line x1="52" y1="29" x2="52" y2="39"/>
+                      <rect x="34" y="50" width="22" height="11" rx="2"/>
+                      <!-- kitchen: counter run + hobs + sink -->
+                      <path d="M18 112 H70"/>
+                      <rect x="18" y="112" width="52" height="11"/>
+                      <circle cx="28" cy="117.5" r="3"/><circle cx="40" cy="117.5" r="3"/>
+                      <rect x="52" y="114" width="12" height="7" rx="1.5"/>
+                      <!-- bedroom (left): bed + nightstand -->
+                      <rect x="22" y="140" width="34" height="40" rx="2"/>
+                      <rect x="22" y="140" width="34" height="11"/>
+                      <rect x="60" y="140" width="8" height="8" rx="1"/>
+                      <!-- bedroom (right): bed -->
+                      <rect x="146" y="24" width="32" height="42" rx="2"/>
+                      <rect x="146" y="24" width="32" height="11"/>
+                      <!-- WC: toilet + basin -->
+                      <rect x="147" y="92" width="11" height="6" rx="1.5"/>
+                      <ellipse cx="152.5" cy="104" rx="5.5" ry="7"/>
+                      <rect x="168" y="96" width="12" height="8" rx="2"/>
+                      <!-- office: desk + chair + monitor -->
+                      <rect x="146" y="140" width="34" height="11" rx="1.5"/>
+                      <rect x="159" y="142" width="9" height="6" rx="1"/>
+                      <rect x="158" y="155" width="12" height="10" rx="2"/>
+                    </g>
+
+                    <!-- structural walls (poché) — door gaps + bottom exit gap left open -->
+                    <g class="plan__walls">
+                      <path d="M88 186 H14 V14 H186 V186 H112"/>
+                      <path d="M88 14 V40 M88 56 V92 M88 108 V150 M88 166 V186"/>
+                      <path d="M112 14 V40 M112 56 V96 M112 110 V150 M112 166 V186"/>
+                      <path d="M14 72 H88 M14 128 H88"/>
+                      <path d="M112 80 H186 M112 128 H186"/>
+                    </g>
+                    <!-- door swings into the corridor -->
+                    <g class="plan__door">
+                      <path d="M88 56 A16 16 0 0 1 104 40"/>
+                      <path d="M112 56 A16 16 0 0 0 96 40"/>
+                      <path d="M88 108 A16 16 0 0 1 104 92"/>
+                      <path d="M88 166 A16 16 0 0 1 104 150"/>
+                      <path d="M112 166 A16 16 0 0 0 96 150"/>
+                    </g>
+                    <!-- windows on outer walls -->
+                    <g class="plan__win">
+                      <line x1="36" y1="14" x2="64" y2="14"/>
+                      <line x1="136" y1="14" x2="164" y2="14"/>
+                      <line x1="14" y1="40" x2="14" y2="66"/>
+                      <line x1="186" y1="40" x2="186" y2="66"/>
+                      <line x1="14" y1="146" x2="14" y2="172"/>
+                    </g>
+                    <!-- room labels -->
+                    <g class="plan__lbl">
+                      <text x="51" y="65">LIVING</text>
+                      <text x="44" y="100">KITCHEN</text>
+                      <text x="40" y="136">BEDROOM</text>
+                      <text x="149" y="76">BEDROOM</text>
+                      <text x="149" y="120">WC</text>
+                      <text x="149" y="138">OFFICE</text>
+                    </g>
+                    <!-- fire equipment + exit sign -->
+                    <g class="plan__fire">
+                      <rect x="81" y="44" width="5" height="8" rx="1.2"/>
+                      <rect x="114" y="116" width="5" height="8" rx="1.2"/>
+                      <rect x="81" y="150" width="5" height="8" rx="1.2"/>
+                    </g>
+                    <g class="plan__exitsign"><rect x="92" y="5" width="16" height="8" rx="1.5"/></g>
+                  </svg>
+
+                  <!-- computed optimal escape route: draws with the scan, then lifts into 3D -->
+                  <div class="escape" aria-hidden="true">
+                    <!-- floor-level footprint (sells the lift height) -->
+                    <svg class="escape__ghost" viewBox="0 0 200 200">
+                      <path class="route" pathLength="100" d="M100 36 V184 M48 48 H100 M152 48 H100 M152 158 H100"/>
+                    </svg>
+                    <!-- the bright route that rises into 3D -->
+                    <svg class="escape__lift" viewBox="0 0 200 200">
+                      <path class="route__glow" pathLength="100" d="M100 36 V184 M48 48 H100 M152 48 H100 M152 158 H100"/>
+                      <path class="route"       pathLength="100" d="M100 36 V184 M48 48 H100 M152 48 H100 M152 158 H100"/>
+                      <path class="escape__exit" d="M96 186 h8 l-4 9 z"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- feature legend — wide row spanning the full hero width -->
+      <div class="legend">
+        <button class="cap" type="button" data-feat="0">
+          <span class="cap__bar"></span>
+          <span class="cap__n">01 · Floor plan</span>
+          <span class="cap__t">Understands your floor plan</span>
+          <span class="cap__d">The first AI that actually reads architectural drawings.</span>
+        </button>
+        <button class="cap" type="button" data-feat="1">
+          <span class="cap__bar"></span>
+          <span class="cap__n">02 · Standards</span>
+          <span class="cap__t">Knows every standard</span>
+          <span class="cap__d">Chat to confirm your design aligns, clause by clause.</span>
+        </button>
+        <button class="cap" type="button" data-feat="2">
+          <span class="cap__bar"></span>
+          <span class="cap__n">03 · Assessment</span>
+          <span class="cap__t">Annotated assessment</span>
+          <span class="cap__d">An initial fire strategy — windows, sprinklers, escapes.</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============== TRUST STRIP ============== -->
+    <section class="trust wrap reveal">
+      <p class="trust__label">Grounded only in the standards you trust</p>
+      <div class="trust__row">
+        <span class="trust__chip">Approved Document B</span>
+        <span class="trust__chip">BS 9991</span>
+        <span class="trust__chip">BS 9999</span>
+        <span class="trust__chip">PAS 9980</span>
+        <span class="trust__chip">BS 7974 · soon</span>
+      </div>
+    </section>
+
+    <!-- ============== STATS / BEFORE-AFTER ============== -->
+    <section class="section wrap">
+      <div class="stats">
+        <div class="stat reveal" data-d="0">
+          <div class="stat__big">&lt; 5s</div>
+          <p class="stat__label">From question to the exact clause, quoted in full.</p>
+        </div>
+        <div class="stat reveal" data-d="1">
+          <div class="stat__big">A morning → minutes</div>
+          <p class="stat__label">Travel-distance and compartmentation checks, done in a fraction of the time.</p>
+        </div>
+        <div class="stat reveal" data-d="2">
+          <div class="stat__big">100%</div>
+          <p class="stat__label">Citations re-verified word-for-word against the source.</p>
+        </div>
+        <div class="stat reveal" data-d="3">
+          <div class="stat__big">0</div>
+          <p class="stat__label">Invented guidance. Answers come only from the standards you tick.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== FEATURE ROWS (Videos 2–4) ============== -->
+    <section class="section wrap" id="work">
+      <div class="reveal" style="text-align:center; max-width:48ch; margin-inline:auto;">
+        <h2 class="h2">The all-in-one AI workbench for <span class="grad">fire-safety compliance</span></h2>
+      </div>
+
+      <!-- big outlined video placeholder (main product demo) -->
+      <figure class="vbig reveal" data-d="1">
+        <!-- Drop in your clip: <video class="vbig__media" autoplay muted loop playsinline src="videos/overview.mp4"></video> -->
+        <button class="vbig__play" type="button" aria-label="Play demo"></button>
+        <span class="vbig__label">Product demo — drop in your clip</span>
+      </figure>
+
+      <!-- Row 1 — Chat & citations (Video 2) -->
+      <div class="frow" style="margin-top: clamp(56px, 9vh, 110px);">
+        <div class="frow__copy reveal">
+          <span class="frow__num">01 — Chat</span>
+          <h3 class="frow__title">Guide<span class="gx-x">/x</span> can chat and quote the exact clause</h3>
+          <p class="frow__text">
+            Tick the guidance for your project and ask anything. Guide<span class="gx-x">/x</span> answers
+            with the exact wording of the clause, table or figure — so you can paste it straight
+            into a report and have it hold up on review.
+          </p>
+          <ul class="ticks">
+            <li>Verbatim, re-verified citations — never paraphrased</li>
+            <li>Click-to-source chips open the PDF on the exact line</li>
+            <li>Answers only from the standards you select</li>
+          </ul>
+        </div>
+        <figure class="frow__video demo reveal" data-d="1">
+          <div class="demo__screen demo__screen--row" data-video="2">
+            <!-- Drop in your clip: <video class="demo__media" autoplay muted loop playsinline src="videos/demo-chat.mp4"></video> -->
+            <div class="demo__wire" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="demo__ph">
+              <button class="demo__play" type="button" aria-label="Play"></button>
+              <span class="demo__phlabel"><b>Chat &amp; citations</b>Video 2 · drop in your clip</span>
+            </div>
+          </div>
+        </figure>
+      </div>
+
+      <!-- Row 2 — Plan Builder (Video 3) -->
+      <div class="frow frow--flip">
+        <div class="frow__copy reveal">
+          <span class="frow__num">02 — Plan Builder</span>
+          <h3 class="frow__title">Guide<span class="gx-x">/x</span> can read and build on your floor plans</h3>
+          <p class="frow__text">
+            Upload a floor plan, pin and annotate the points that matter, and Guide<span class="gx-x">/x</span>
+            reads your markup as part of the review. References to a plan jump straight to that
+            floor, centred on the pin.
+          </p>
+          <ul class="ticks">
+            <li>Upload PDF, PNG or JPG floor plans</li>
+            <li>Pin-linked answers jump to the exact location</li>
+            <li>Annotations carried through every turn</li>
+          </ul>
+        </div>
+        <figure class="frow__video demo reveal" data-d="1">
+          <div class="demo__screen demo__screen--row" data-video="3">
+            <!-- Drop in your clip: <video class="demo__media" autoplay muted loop playsinline src="videos/demo-plan.mp4"></video> -->
+            <div class="demo__wire" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="demo__ph">
+              <button class="demo__play" type="button" aria-label="Play"></button>
+              <span class="demo__phlabel"><b>Plan Builder</b>Video 3 · drop in your clip</span>
+            </div>
+          </div>
+        </figure>
+      </div>
+
+      <!-- Row 3 — Assessment (Video 4) -->
+      <div class="frow">
+        <div class="frow__copy reveal">
+          <span class="frow__num">03 — Assessment</span>
+          <h3 class="frow__title">Guide<span class="gx-x">/x</span> can assess and annotate the design</h3>
+          <p class="frow__text">
+            Run a full compliance review against your selected standards and get an
+            exportable, callout-numbered PDF — every finding linked back to the clause
+            it came from, ready for your professional sign-off.
+          </p>
+          <ul class="ticks">
+            <li>Two-pass review for thoroughness</li>
+            <li>Exportable, callout-numbered PDF</li>
+            <li>Every finding traced to its source clause</li>
+          </ul>
+        </div>
+        <figure class="frow__video demo reveal" data-d="1">
+          <div class="demo__screen demo__screen--row" data-video="4">
+            <!-- Drop in your clip: <video class="demo__media" autoplay muted loop playsinline src="videos/demo-assessment.mp4"></video> -->
+            <div class="demo__wire" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="demo__ph">
+              <button class="demo__play" type="button" aria-label="Play"></button>
+              <span class="demo__phlabel"><b>Assessment &amp; export</b>Video 4 · drop in your clip</span>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============== HOW IT WORKS ============== -->
+    <section class="section wrap" id="how">
+      <div class="reveal">
+        <h2 class="h2">Four steps, start to <span class="grad">sign-off</span></h2>
+      </div>
+      <div class="wb-stage reveal" id="wbStage">
+        <div class="wb-line"></div>
+        <div class="wb-track" id="wbTrack">
+          <button class="wb-circle" type="button">
+            <span class="wb-num">01</span>
+            <span class="wb-name">Tick guidance</span>
+            <span class="wb-desc">Choose the standards your project is assessed against.</span>
+          </button>
+          <button class="wb-circle" type="button">
+            <span class="wb-num">02</span>
+            <span class="wb-name">Annotate</span>
+            <span class="wb-desc">Upload floor plans and documents; pin what matters.</span>
+          </button>
+          <button class="wb-circle" type="button">
+            <span class="wb-num">03</span>
+            <span class="wb-name">Review</span>
+            <span class="wb-desc">Ask, check and assess against the exact clauses.</span>
+          </button>
+          <button class="wb-circle" type="button">
+            <span class="wb-num">04</span>
+            <span class="wb-name">Export</span>
+            <span class="wb-desc">A cited, callout-numbered PDF ready to sign.</span>
+          </button>
+        </div>
+        <div class="wb-controls">
+          <div class="wb-dots" id="wbDots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== WHY ENGINEERS TRUST IT ============== -->
+    <section class="section wrap trust-sec" id="trust">
+      <div class="reveal" style="max-width: 52ch;">
+        <h2 class="h2">Answers you can <span class="grad">stand behind</span></h2>
+        <p class="lede">Six safeguards keep every answer grounded, cited and private.</p>
+      </div>
+      <div class="mxgrid" id="mxgrid">
+        <article class="mxcard mx-a">
+          <span class="mxcard__ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></span>
+          <h4 class="mxcard__t" data-text="Verbatim, verified citations">Verbatim, verified citations</h4>
+          <p class="mxcard__d">Every quote is re-checked against the source, word-for-word, and marked verified.</p>
+        </article>
+        <article class="mxcard mx-b">
+          <span class="mxcard__ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></span>
+          <h4 class="mxcard__t" data-text="Click-to-source">Click-to-source</h4>
+          <p class="mxcard__d">Chips open the source PDF on the exact line.</p>
+        </article>
+        <article class="mxcard mx-c">
+          <span class="mxcard__ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <h4 class="mxcard__t" data-text="Pin-linked answers">Pin-linked answers</h4>
+          <p class="mxcard__d">References jump to that floor plan, centred on the pin.</p>
+        </article>
+        <article class="mxcard mx-d">
+          <span class="mxcard__ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13.5"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></svg></span>
+          <h4 class="mxcard__t" data-text="Full-text grounding">Full-text grounding</h4>
+          <p class="mxcard__d">No RAG — the whole standard is in context every turn.</p>
+        </article>
+        <article class="mxcard mx-e">
+          <span class="mxcard__ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+          <h4 class="mxcard__t" data-text="Source lockdown">Source lockdown</h4>
+          <p class="mxcard__d">Only from the standards you tick — never invented.</p>
+        </article>
+        <article class="mxcard mx-f">
+          <span class="mxcard__ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></span>
+          <h4 class="mxcard__t" data-text="Streaming + caching">Streaming + caching</h4>
+          <p class="mxcard__d">Token-by-token, cached for speed and lower cost.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============== REVIEWS (scattered collage) ============== -->
+    <section class="revs-coll" id="reviews">
+      <div class="revs-coll__in wrap">
+        <div class="revs-head">
+          <h2 class="revs-title">Tested by working<br />fire <span class="grad">engineers.</span></h2>
+          <p class="revs-sub">Real results from the people who run the reviews.</p>
+          <div class="revs-bar">
+            <span class="revs-page" id="revPage"><b>01</b> / 06</span>
+            <div class="revs-nav">
+              <button class="revs-btn" id="revPrev" type="button" aria-label="Previous review">&larr;</button>
+              <button class="revs-btn" id="revNext" type="button" aria-label="Next review">&rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rfield" id="reviewWall">
+          <div class="rframe">
+            <div class="rbox">
+              <span class="rcopy__stars" aria-hidden="true">★★★★★</span>
+              <p class="rcopy__quote"></p>
+              <span class="rcopy__name"></span>
+              <span class="rcopy__role"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== FINAL CTA / SIGN-UP ============== -->
+    <section class="wrap" id="signup">
+      <div class="cta">
+        <svg class="cta-geo" viewBox="0 0 1000 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <line class="geo-l geo-l--w" x1="0" y1="312" x2="1000" y2="312"/>
+          <line class="geo-l geo-l--o" x1="0" y1="408" x2="1000" y2="408"/>
+          <line class="geo-l geo-l--o" x1="548" y1="0" x2="548" y2="480"/>
+          <line class="geo-l geo-l--w" x1="44" y1="0" x2="44" y2="480"/>
+          <path class="geo-arc geo-arc--r" d="M44 392 A 80 80 0 0 1 124 312"/>
+          <path class="geo-arc geo-arc--o" d="M548 232 A 80 80 0 0 0 468 312"/>
+          <circle class="geo-ring" cx="44" cy="312" r="9"/>
+          <circle class="geo-ring" cx="548" cy="312" r="9"/>
+          <circle class="geo-ring" cx="548" cy="408" r="9"/>
+          <circle class="geo-ring" cx="44" cy="408" r="9"/>
+          <circle class="geo-dot geo-dot--o" cx="512" cy="392" r="14"/>
+          <circle class="geo-dot geo-dot--o" cx="512" cy="428" r="14"/>
+          <circle class="geo-dot geo-dot--r" cx="120" cy="360" r="14"/>
+          <circle class="geo-dot geo-dot--r" cx="120" cy="396" r="14"/>
+        </svg>
+        <div class="reveal">
+          <h2 class="cta__title">Your fire strategy,<br /><span class="grad">cited and ready.</span></h2>
+          <p class="cta__text">
+            Upload a plan, tick the standards that apply, and get back a defensible fire strategy
+            with every clause referenced — in minutes, not days. Less time defending your work,
+            more time doing it.
+          </p>
+        </div>
+
+        <div class="signup reveal" data-d="1">
+          <h3 class="signup__h"><span class="hl">Get started</span></h3>
+          <p class="signup__sub">Set up your first project instantly.</p>
+          <form class="signup__form" novalidate>
+            <label class="field">
+              <input type="email" name="email" placeholder="you@practice.co.uk" autocomplete="email" />
+            </label>
+            <button type="submit" class="btn btn--primary btn--block">Create account</button>
+            <div class="signup__divider"><span>or</span></div>
+            <button type="button" class="btn btn--outline btn--block" id="googleBtn">
+              <svg viewBox="0 0 48 48" width="17" height="17" aria-hidden="true">
+                <path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/>
+                <path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/>
+                <path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/>
+                <path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571l6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/>
+              </svg>
+              Continue with Google
+            </button>
+          </form>
+          <p class="signup__foot">Already have an account? <a href="#signup">Sign in</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============== FOOTER ============== -->
+  <footer class="footer">
+    <div class="footer__in">
+      <span class="footer__brand">Guide<span class="gx-x">/x</span></span>
+      <div class="footer__links">
+        <a href="#">Security</a>
+        <a href="#">Legal</a>
+        <a href="#signup">Get started</a>
+      </div>
+      <div class="footer__badges">
+        <span>ICO Registered</span>
+        <span>UK GDPR</span>
+        <span>Cyber Essentials</span>
+      </div>
+      <span>© 2026 · Built in the UK</span>
+    </div>
+  </footer>
+
+  <script src="landing.js"></script>
+</body>
+</html>
